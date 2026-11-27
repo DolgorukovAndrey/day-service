@@ -4,6 +4,7 @@ import Main.entity.WorkingDays;
 import Main.service.WorkingDaysService;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -34,5 +35,10 @@ public class WorkingDaysController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         service.delete(id);
+    }
+
+    @PostMapping("/fillAll")
+    public void fillAll() {
+        service.fillAllActiveEmployees(LocalDate.now());
     }
 }
